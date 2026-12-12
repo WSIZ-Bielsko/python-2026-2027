@@ -13,15 +13,6 @@ class WiFiUsage:
     ssid: str
 
 
-def foo():
-    # returning two numbers from function
-    return 10, 20
-
-
-def compute_totals(usages: list[WiFiUsage]) -> tuple[int, int]:
-    total_tx = sum(u.tx_bytes for u in usages)
-    total_rx = sum(u.rx_bytes for u in usages)
-    return total_tx, total_rx
 
 
 def get_largest_uploaders(usages: list[WiFiUsage], n_uploaders: int) -> list[WiFiUsage]:
@@ -33,6 +24,12 @@ def get_largest_uploaders(usages: list[WiFiUsage], n_uploaders: int) -> list[WiF
     return sorted_usages[:n_uploaders]
 
 
+def compute_totals(usages: list[WiFiUsage]) -> tuple[int, int]:
+    total_tx = sum(u.tx_bytes for u in usages)
+    total_rx = sum(u.rx_bytes for u in usages)
+    return total_tx, total_rx
+
+
 def read_wifi_from_json(filename: str) -> list[WiFiUsage]:
     with open(filename, 'r') as file:
         users_data = json.load(file)
@@ -42,6 +39,11 @@ def read_wifi_from_json(filename: str) -> list[WiFiUsage]:
 def display_usages(usages: list[WiFiUsage]):
     for usage in usages:
         print(f"{usage.client_name:20} - {usage.ssid:20}: {usage.tx_bytes//10**6:6} MB out, {usage.rx_bytes//10**6:6} MB in")
+
+
+def foo():
+    # returning two numbers from function
+    return 10, 20
 
 
 if __name__ == '__main__':
