@@ -135,7 +135,12 @@ def first_repeated(numbers: list[int]) -> int:
         [4, 7, 2, 7, 4]  ->  7    (druga 7 jest wcześniej niż druga 4)
         [1, 2, 3]        ->  -1
     """
-    ...
+    seen = set()
+    for number in numbers:
+        if number in seen:
+            return number
+        seen.add(number)
+    return -1
 
 
 def test_first_repeated():
