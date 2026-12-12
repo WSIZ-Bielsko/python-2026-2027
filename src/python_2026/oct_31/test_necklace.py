@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 import pytest
 
-from python_2026.beautiful_necklace import is_beautiful
+from python_2026.oct_31.beautiful_necklace import is_beautiful
 
 
 @pytest.mark.parametrize(
