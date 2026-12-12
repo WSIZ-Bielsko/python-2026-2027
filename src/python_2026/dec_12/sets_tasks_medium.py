@@ -216,3 +216,7 @@ def test_new_clients_per_day():
     assert new_clients_per_day([['a'], ['b', 'b'], ['a', 'b', 'c']]) == [1, 1, 1]
     assert new_clients_per_day([[], ['a']]) == [0, 1]
     assert new_clients_per_day([]) == []
+
+
+if __name__ == '__main__':
+    test_count_visited_fields()

@@ -2,7 +2,7 @@
 Zbiory: 6 prostych zadań.
 
 W każdej funkcji zamień `...` na swoje rozwiązanie. Wszystko, czego potrzebujesz, jest w `sets_and_dicts.md`.
-Sprawdzenie (w głównym folderze projektu):  pytest src/python_2026/dec_12/sets_tasks_easy.py
+Sprawdzenie (w głównym folderze projektu):  pytest src/python_2026/dec_12/test_sets_tasks_easy.py
 """
 
 
@@ -14,7 +14,7 @@ def count_unique(numbers: list[int]) -> int:
 
     Przykład: [5, 3, 5, 5, 1]  ->  3   (5, 3 i 1)
     """
-    ...
+    return len(set(numbers))
 
 
 def test_count_unique():
@@ -22,6 +22,8 @@ def test_count_unique():
     assert count_unique([7, 7, 7]) == 1
     assert count_unique([1, 2, 3, 4]) == 4
     assert count_unique([]) == 0
+
+# test_count_unique()
 
 
 # --- Zadanie 2 ---
@@ -36,7 +38,14 @@ def has_duplicates(licences: list[int]) -> bool:
         [1234, 777, 1234]  ->  True
         [1234, 777, 9]     ->  False
     """
-    ...
+    # seen = set()
+    # for licence in licences:
+    #     if licence in seen:
+    #         return True
+    #     seen.add(licence)
+    # return False
+
+    return len(set(licences)) != len(licences)
 
 
 def test_has_duplicates():
@@ -55,7 +64,11 @@ def common_friends(friends_a: set[str], friends_b: set[str]) -> set[str]:
 
     Przykład: {'Ewa', 'Jan', 'Ola'} i {'Jan', 'Ola', 'Piotr'}  ->  {'Jan', 'Ola'}
     """
-    ...
+    common = set()
+    for friend_a in friends_a:
+        if friend_a in friends_b:
+            common.add(friend_a)
+    return common
 
 
 def test_common_friends():
@@ -76,7 +89,11 @@ def absent_students(enrolled: list[str], present: list[str]) -> set[str]:
 
     Przykład: ['Ewa', 'Jan', 'Ola'] i ['Jan', 'Gość']  ->  {'Ewa', 'Ola'}
     """
-    ...
+    absent = set()
+    for user in enrolled:
+        if user not in present:
+            absent.add(user)
+    return absent
 
 
 def test_absent_students():
